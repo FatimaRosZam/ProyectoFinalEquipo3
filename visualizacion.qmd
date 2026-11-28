@@ -1,0 +1,80 @@
+---
+title: "Visualizacion de la conica"
+format: html
+jupyter: python3
+---
+# Visualización de la cónica
+
+## Parte 4. Gráfica de la cónica y sus elementos
+
+En esta sección se representa la cónica original junto con sus ejes
+rotados y sus elementos geométricos principales.
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+```
+
+```{python}
+# Definimos las variables
+x = np.linspace(-15, 15, 600)
+y = np.linspace(-15, 15, 600)
+
+# Creamos una malla de puntos
+X, Y = np.meshgrid(x, y)
+```
+```{python}
+# Definimos la ecuación de nuestra cónica
+F = X**2 - 2*X*Y + Y**2 - 8*X - 8*Y
+# Graficamos la curva de nivel cero
+plt.figure(figsize=(8, 8))
+
+plt.contour(X, Y, F, levels=[0])
+
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Cónica original")
+
+plt.grid()
+plt.axis("equal")
+plt.show()
+```
+```{python}
+# Graficamos la cónica original
+plt.figure(figsize=(10, 8))
+
+plt.contour(X, Y, F, levels=[0])
+
+# Ejes rotados
+plt.plot(x, -x, label="Eje u", linestyle="--")
+plt.plot(x, x, label="Eje v", linestyle="--")
+
+# Directriz
+plt.plot(x, -x - 2, label="Directriz", linestyle=":")
+
+# Vértice y foco
+plt.scatter(0, 0, label="Vértice")
+plt.scatter(1, 1, label="Foco")
+# Lado recto
+plt.plot([-1, 3], [3, -1],
+         label="Lado recto", linestyle="-.")
+
+# Etiquetas y presentación
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Conica rotada y sus elementos")
+plt.legend(loc="upper left", bbox_to_anchor=(1.02, 1))
+
+plt.subplots_adjust(right=0.72)
+
+plt.grid()
+plt.xlim(-8, 8)
+plt.ylim(-8, 8)
+
+plt.gca().set_aspect("equal", adjustable="box")
+
+plt.show()
+```
+
+
+

@@ -1,0 +1,5 @@
+.Rhistory
+__pycache__/
+*.quarto_ipynb
+*.quarto_ipynb_*
+*_files/

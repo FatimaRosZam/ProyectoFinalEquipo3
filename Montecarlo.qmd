@@ -1,0 +1,102 @@
+---
+title: "Cónica Equipo 3 - Parábola"
+author: "equipo 3"
+format: html
+jupyter: python3
+---
+
+## Parámetros
+
+```{python}
+#| echo: false
+import numpy as np
+import matplotlib.pyplot as plt
+
+SEMILLA = 2026
+N_PUNTOS = 200_000
+P = np.sqrt(2)
+AREA_CAJA = 8
+AREA_EXACTA = 16/3
+
+rng = np.random.default_rng(SEMILLA)
+```
+
+## Estimación
+
+\subsection*{Estimación}
+
+Un punto $(x,y)$ está dentro de la región si $(x-y)^2 \le 8(x+y)$ y $x+y \le 2$. El área es la fracción de puntos dentro multiplicada por el área de la caja:
+
+$$\text{Área} \approx 9 \cdot \frac{\text{puntos dentro}}{\text{puntos totales}}$$
+
+Con $200000$ puntos, el área estimada es $5.3104$, mientras que el área exacta es $\frac{16}{3} \approx 5.3333$.
+
+
+
+
+```{python}
+#| echo: false
+u = rng.uniform(0, P, N_PUNTOS)
+v = rng.uniform(-2*P, 2*P, N_PUNTOS)
+dentro = u >= v**2 / (4*P)
+
+area_estimada = AREA_CAJA * dentro.mean()
+error = abs(area_estimada - AREA_EXACTA)
+
+print(f"Con {N_PUNTOS} puntos, el área estimada es {area_estimada:.4f}, "
+      f"mientras que el área exacta es {AREA_EXACTA:.4f}, un error de {error:.4f}")
+```
+
+```{python}
+#| echo: false
+#| label: fig-montecarlo
+#| fig-cap: "Los primeros 5000 puntos: en azul los que caen dentro de la región."
+
+# Regresamos a x,y con rotación de 45°
+c, s = np.cos(np.pi/4), np.sin(np.pi/4)
+x = u*c - v*s
+y = u*s + v*c
+
+n = 5000
+fig, ax = plt.subplots(figsize=(5, 5))
+ax.scatter(x[:n][dentro[:n]], y[:n][dentro[:n]], s=2, color="tab:pink", label="Dentro")
+ax.scatter(x[:n][~dentro[:n]], y[:n][~dentro[:n]], s=2, color="lightgray", label="Fuera")
+ax.set_aspect("equal")
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+ax.legend(loc="lower right")
+plt.show()
+```
+\subsection*{Justificación de los valores usados}
+
+Se utilizó una caja de $3 \times 3$, por lo que su área es:
+$$\text{Área de la caja} = 3 \times 3 = 9$$
+Se eligió de ese tamaño porque ahí cabe completa la región entre la parábola y su lado recto.
+
+Se utilizaron $N = 200000$ puntos porque con esa cantidad el error ya es muy pequeño ($0.0230$) y el código corre rápido. Con menos puntos el error sería más grande, y con más puntos el resultado sería casi igual pero tardaría más.
+
+## Convergencia 
+
+```{python}
+#| echo: false
+#| label: fig-convergencia
+#| fig-cap: "El error de la estimación disminuye como $1/\\sqrt{n}$."
+
+tamanos = np.logspace(2, 6, 9).astype(int)
+errores = []
+for n in tamanos:
+    qu = rng.uniform(0, P, n)
+    qv = rng.uniform(-2*P, 2*P, n)
+    estimacion = AREA_CAJA * np.mean(qu >= qv**2 / (4*P))
+    errores.append(abs(estimacion - AREA_EXACTA))
+
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.loglog(tamanos, errores, "o-", label="Error de la estimación")
+ax.loglog(tamanos, 10/np.sqrt(tamanos), "r--", label=r"Referencia $1/\sqrt{n}$")
+ax.set_xlabel(r"Número de puntos $n$")
+ax.set_ylabel("Error absoluto")
+ax.legend()
+plt.show()
+```
+
+

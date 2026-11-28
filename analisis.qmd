@@ -12,7 +12,7 @@ Declaración de variables necesarias para las funciones.
 ```{python}
 import sympy as sp
 import funciones
-
+from funciones import obtener_coeficientes
 # Variables originales
 x, y = sp.symbols('x y')
 
@@ -61,19 +61,22 @@ assert sp.simplify(
 print("Pruebas de ángulo pasadas:", angulo)
 ```
 
-## Running Code
+```{python}
+from funciones import obtener_coeficientes, calcular_angulo, rotar_ecuacion
 
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+ecuacion_rotada = rotar_ecuacion(ecuacion, x, y, u, v, angulo)
 
-```{r}
-1 + 1
+# Ecuación rotada que esperamos obtener
+resultado_esperado = 2*u**2 - 8*sp.sqrt(2)*v - 8
+
+# Comprobar que la ecuación obtenida sea la esperada
+assert sp.simplify(
+    ecuacion_rotada - resultado_esperado
+) == 0
+print("La función obtiene los valores esperados")
+# Comprobar que el término cruzado uv haya desaparecido
+polinomio_rotado = sp.Poly(ecuacion_rotada, u, v)
+
+assert polinomio_rotado.coeff_monomial(u*v) == 0
+print("El término cruzado uv se eliminó correctamente")
 ```
-
-You can add options to executable code like this
-
-```{r}
-#| echo: false
-2 * 2
-```
-
-The `echo: false` option disables the printing of code (only output is displayed).

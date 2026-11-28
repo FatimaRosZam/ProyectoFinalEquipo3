@@ -7,8 +7,58 @@ jupyter: python3
 
 ## Pruebas con assert
 
-```{python}
+Declaración de variables necesarias para las funciones.
 
+```{python}
+import sympy as sp
+import funciones
+
+# Variables originales
+x, y = sp.symbols('x y')
+
+# Variables rotadas
+u, v = sp.symbols('u v')
+
+# Variable para resolver el ángulo
+theta = sp.symbols('theta', real=True)
+
+# Ecuación asignada
+ecuacion = x**2 - 2*x*y + y**2 - 8*x - 8*y - 8
+
+# Obtener los coeficientes de la ecuación
+A, B, C, D, E, F = obtener_coeficientes(ecuacion, x, y)
+```
+
+```{python}
+from funciones import obtener_coeficientes
+
+ecuacion_prueba = (
+    3*x**2 + 2*x*y + 5*y**2
+    + 4*x + 6*y + 7
+)
+
+resultado = obtener_coeficientes(ecuacion_prueba, x, y)
+
+assert resultado == (3, 2, 5, 4, 6, 7), f"Se obtuvo {resultado}"
+print("Prueba pasada correctamente.")
+print(type(resultado))
+```
+
+```{python}
+from funciones import obtener_coeficientes, calcular_angulo
+
+# Calcular el ángulo
+angulo = calcular_angulo(A, B, C)
+
+# Comprobar que el ángulo obtenido es pi/4
+assert sp.simplify(angulo - sp.pi/4) == 0
+
+# Comprobar que el ángulo satisface la ecuación de clase
+assert sp.simplify(
+    (A - C)*sp.sin(2*angulo) + B*sp.cos(2*angulo)
+) == 0
+
+print("Pruebas de ángulo pasadas:", angulo)
 ```
 
 ## Running Code

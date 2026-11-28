@@ -60,19 +60,31 @@ plt.plot([-1, 3], [3, -1],
          label="Lado recto", linestyle="-.")
 
 # Etiquetas y presentación
-plt.xlabel("x")
-plt.ylabel("y")
-plt.title("Conica rotada y sus elementos")
-plt.legend(loc="upper left", bbox_to_anchor=(1.02, 1))
+ax = plt.gca()
+
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+
+plt.title("Cónica rotada y sus elementos")
+
+plt.legend(
+    loc="upper left",
+    bbox_to_anchor=(1.02, 1)
+)
 
 plt.subplots_adjust(right=0.72)
+
+# Forzamos la posición de las etiquetas
+ax.xaxis.set_label_position("bottom")
 
 plt.grid()
 plt.xlim(-8, 8)
 plt.ylim(-8, 8)
-
 plt.gca().set_aspect("equal", adjustable="box")
 
+plt.show()
+plt.gca().set_aspect("equal", adjustable="box")
+plt.tight_layout()
 plt.show()
 ```
 

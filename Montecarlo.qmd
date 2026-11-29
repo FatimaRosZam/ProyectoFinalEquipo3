@@ -27,7 +27,7 @@ rng = np.random.default_rng(SEMILLA)
 
 Un punto $(x,y)$ está dentro de la región si $(x-y)^2 \le 8(x+y)$ y $x+y \le 2$. El área es la fracción de puntos dentro multiplicada por el área de la caja:
 
-$$\text{Área} \approx 9 \cdot \frac{\text{puntos dentro}}{\text{puntos totales}}$$
+$$\text{Área} \approx 8 \cdot \frac{\text{puntos dentro}}{\text{puntos totales}}$$
 
 Con $200000$ puntos, el área estimada es $5.3104$, mientras que el área exacta es $\frac{16}{3} \approx 5.3333$.
 
@@ -69,8 +69,8 @@ plt.show()
 ```
 \subsection*{Justificación de los valores usados}
 
-Se utilizó una caja de $3 \times 3$, por lo que su área es:
-$$\text{Área de la caja} = 3 \times 3 = 9$$
+Se utilizó una caja en coordenadas $u,v$ de $P \times 4P$, por lo que su área es:
+$$\text{Área de la caja} = P \times 4P = 4P^2 = 4(2) = 8$$
 Se eligió de ese tamaño porque ahí cabe completa la región entre la parábola y su lado recto.
 
 Se utilizaron $N = 200000$ puntos porque con esa cantidad el error ya es muy pequeño ($0.0230$) y el código corre rápido. Con menos puntos el error sería más grande, y con más puntos el resultado sería casi igual pero tardaría más.

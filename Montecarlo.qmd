@@ -8,7 +8,7 @@ jupyter: python3
 ## Parámetros
 
 ```{python}
-#| echo: false
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -35,7 +35,7 @@ Con $200000$ puntos, el área estimada es $5.3104$, mientras que el área exacta
 
 
 ```{python}
-#| echo: false
+
 u = rng.uniform(0, P, N_PUNTOS)
 v = rng.uniform(-2*P, 2*P, N_PUNTOS)
 dentro = u >= v**2 / (4*P)
@@ -48,7 +48,7 @@ print(f"Con {N_PUNTOS} puntos, el área estimada es {area_estimada:.4f}, "
 ```
 
 ```{python}
-#| echo: false
+
 #| label: fig-montecarlo
 #| fig-cap: "Los primeros 5000 puntos: en azul los que caen dentro de la región."
 
@@ -78,7 +78,7 @@ Se utilizaron $N = 200000$ puntos porque con esa cantidad el error ya es muy peq
 ## Convergencia 
 
 ```{python}
-#| echo: false
+
 #| label: fig-convergencia
 #| fig-cap: "El error de la estimación disminuye como $1/\\sqrt{n}$."
 

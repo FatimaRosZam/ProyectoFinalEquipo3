@@ -17,6 +17,7 @@ En esta sección se representa la cónica original junto con sus ejes rotados y 
 ```{python}
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 ```
 
 ```{python}
@@ -26,12 +27,6 @@ y = np.linspace(-15, 15, 600)
 
 # Creamos una malla de puntos
 X, Y = np.meshgrid(x, y)
-
-from matplotlib.lines import Line2D
-handles, labels = ax.get_legend_handles_labels()
-handles.insert(0, Line2D([0], [0], color="purple"))
-labels.insert(0, "Parábola")
-plt.legend(handles, labels, loc="upper left", bbox_to_anchor=(1.02, 1))
 ```
 
 ```{python}
@@ -42,7 +37,7 @@ F = X**2 - 2*X*Y + Y**2 - 8*X - 8*Y
 
 # Graficamos la curva de nivel cero
 plt.figure(figsize=(8, 8))
-plt.contour(X, Y, F, levels=[0])
+plt.contour(X, Y, F, levels=[0], colors="purple")
 plt.xlabel("x")
 plt.ylabel("y")
 plt.title("Cónica original")
@@ -59,7 +54,7 @@ En @fig-conica se observa que la curva es abierta y tiene un solo eje de simetr�
 plt.figure(figsize=(10, 8))
 
 # Graficamos la cónica original
-plt.contour(X, Y, F, levels=[0])
+plt.contour(X, Y, F, levels=[0], colors="purple")
 
 # Ejes rotados 45° (u a lo largo de y = x, v a lo largo de y = -x)
 plt.plot(x, x, label="Eje u", linestyle="--")
@@ -80,7 +75,13 @@ ax = plt.gca()
 ax.set_xlabel("x")
 ax.set_ylabel("y")
 plt.title("Cónica rotada y sus elementos")
-plt.legend(loc="upper left", bbox_to_anchor=(1.02, 1))
+
+# Leyenda (se agrega la parábola, porque contour no genera entrada)
+handles, labels = ax.get_legend_handles_labels()
+handles.insert(0, Line2D([0], [0], color="purple"))
+labels.insert(0, "Parábola")
+plt.legend(handles, labels, loc="upper left", bbox_to_anchor=(1.02, 1))
+
 plt.subplots_adjust(right=0.72)
 ax.xaxis.set_label_position("bottom")
 plt.grid()

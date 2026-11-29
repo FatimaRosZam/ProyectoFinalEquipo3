@@ -1,23 +1,45 @@
 ---
-title: "analisis"
+title: "Análisis"
 format: html
 editor: visual
 jupyter: python3
 ---
 
-## Pruebas con assert
+# **Análisis algebraico**
 
-Declaración de variables necesarias para las funciones.
+La ecuación de la cónica que se analizará es: $$ x^2-2xy+y^2-8x-8y-8=0 $$
+
+## Funciones
 
 ```{python}
+#| echo: false
+
+from pathlib import Path
+from IPython.display import display, Markdown
+
+codigo_funciones = Path("funciones.py").read_text(encoding="utf-8")
+
+display(Markdown(
+    "```python\n" + codigo_funciones + "\n```"
+))
+```
+
+## Pruebas de las funciones con assert
+
+```{python}
+#| include: false
 import sympy as sp
 import funciones
 from funciones import obtener_coeficientes
+from funciones import rotar_ecuacion
+from funciones import calcular_angulo
+from IPython.display import display, Math
 # Variables originales
 x, y = sp.symbols('x y')
 
 # Variables rotadas
-u, v = sp.symbols('u v')
+u, v = sp.symbols('u v ')
+w = sp.symbols('w')
 
 # Variable para resolver el ángulo
 theta = sp.symbols('theta', real=True)
@@ -27,22 +49,86 @@ ecuacion = x**2 - 2*x*y + y**2 - 8*x - 8*y - 8
 
 # Obtener los coeficientes de la ecuación
 A, B, C, D, E, F = obtener_coeficientes(ecuacion, x, y)
+
+ecuacion_prueba = (
+    4*x**2 + 2*x*y + 4*y**2
+    + 4*x + 6*y + 7
+)
+
+angulo = calcular_angulo(A, B, C)
+
+ecuacion_rotada = rotar_ecuacion(ecuacion, x, y, u, v, angulo)
 ```
+
+### Assert `clasificar_conica`
+
+#### Prueba con nuestra ecuación
+
+```{python}
+from funciones import clasificar_conica
+assert clasificar_conica(ecuacion, x, y) == "parábola"
+```
+
+#### Prueba con una ecuación diferente
+
+```{python}
+ecuacion_prueba = (x-y)**2 + 4*(x+y) - 8
+assert clasificar_conica(ecuacion_prueba, x, y) == "parábola"
+```
+
+#### Prueba de validación
+
+```{python}
+ecuacion_malaa = x + y + 1
+
+try:
+    clasificar_conica(ecuacion_malaa, x, y)
+    assert False, "Debió generar un ValueError."
+except ValueError:
+    assert True
+```
+
+### Assert `obtener_coeficientes`
+
+#### Prueba con una ecuación diferente
 
 ```{python}
 from funciones import obtener_coeficientes
 
 ecuacion_prueba = (
-    3*x**2 + 2*x*y + 5*y**2
+    4*x**2 + 2*x*y + 4*y**2
     + 4*x + 6*y + 7
 )
 
 resultado = obtener_coeficientes(ecuacion_prueba, x, y)
 
-assert resultado == (3, 2, 5, 4, 6, 7), f"Se obtuvo {resultado}"
-print("Prueba pasada correctamente.")
+assert resultado == (4, 2, 4, 4, 6, 7), f"Se obtuvo {resultado}"
 print(type(resultado))
 ```
+
+#### Prueba de validación
+
+```{python}
+from funciones import obtener_coeficientes
+
+ecuacion_mala = (
+    4*x**2 + 2*x*y + 3*y**2
+    + 4*x + 6*u + 7
+)
+
+try:
+    obtener_coeficientes(ecuacion_mala, x, y)
+
+except ValueError:
+    print("Prueba superada: se rechazaron variables ajenas.")
+
+else:
+    assert False, "La función debió rechazar la variable u."
+```
+
+### Assert `calcular_angulo`
+
+#### Prueba con nuestra ecuación
 
 ```{python}
 from funciones import obtener_coeficientes, calcular_angulo
@@ -57,9 +143,55 @@ assert sp.simplify(angulo - sp.pi/4) == 0
 assert sp.simplify(
     (A - C)*sp.sin(2*angulo) + B*sp.cos(2*angulo)
 ) == 0
-
-print("Pruebas de ángulo pasadas:", angulo)
 ```
+
+#### Prueba con una ecuación diferente
+
+```{python}
+# Obtener los coeficientes de la ecuación de prueba
+A_prueba, B_prueba, C_prueba, D_prueba, E_prueba, F_prueba = (
+    obtener_coeficientes(ecuacion_prueba, x, y)
+)
+
+# Calcular el ángulo de la ecuación de prueba
+angulo_prueba = calcular_angulo(A_prueba, B_prueba, C_prueba)
+
+# Comprobar que el ángulo obtenido es pi/4
+assert sp.simplify(angulo_prueba - sp.pi/4) == 0
+
+# Comprobar que el ángulo satisface la ecuación de clase
+assert sp.simplify(
+    (A_prueba - C_prueba)*sp.sin(2*angulo_prueba)
+    + B_prueba*sp.cos(2*angulo_prueba)
+) == 0
+```
+
+#### Prueba de validación
+
+```{python}
+ecuacion_mala2 = (
+    3*x**2 + 2*x*y + 5*y**2
+    + 4*x + 6*y + 7
+)
+# Obtener los coeficientes de la ecuación mala
+A_mala2, B_mala2, C_mala2, D_mala2, E_mala2, F_mala2 = (
+    obtener_coeficientes(ecuacion_mala2, x, y)
+)
+
+# Comprobar que calcular_angulo rechaza el caso A != C
+try:
+    calcular_angulo(A_mala2, B_mala2, C_mala2)
+
+except ValueError:
+    print("Prueba superada: se rechazó el caso A != C.")
+
+else:
+    assert False, "La función debió rechazar el caso A != C."
+```
+
+### Assert `rotar_ecuacion`
+
+#### Prueba con nuestra ecuación
 
 ```{python}
 from funciones import obtener_coeficientes, calcular_angulo, rotar_ecuacion
@@ -67,16 +199,581 @@ from funciones import obtener_coeficientes, calcular_angulo, rotar_ecuacion
 ecuacion_rotada = rotar_ecuacion(ecuacion, x, y, u, v, angulo)
 
 # Ecuación rotada que esperamos obtener
-resultado_esperado = 2*u**2 - 8*sp.sqrt(2)*v - 8
+resultado_esperado = 2*v**2 - 8*sp.sqrt(2)*u - 8
 
 # Comprobar que la ecuación obtenida sea la esperada
 assert sp.simplify(
     ecuacion_rotada - resultado_esperado
 ) == 0
-print("La función obtiene los valores esperados")
+
 # Comprobar que el término cruzado uv haya desaparecido
 polinomio_rotado = sp.Poly(ecuacion_rotada, u, v)
 
 assert polinomio_rotado.coeff_monomial(u*v) == 0
-print("El término cruzado uv se eliminó correctamente")
+
+```
+
+#### Prueba con ecuación diferente
+
+```{python}
+# Calcular el ángulo de la ecuación de prueba
+angulo_prueba = calcular_angulo(
+    A_prueba, B_prueba, C_prueba
+)
+
+# Rotar la ecuación de prueba
+ecuacion_rotada_prueba = rotar_ecuacion(
+    ecuacion_prueba, x, y, u, v, angulo_prueba
+)
+
+# Comprobar que se eliminó el término uv
+assert sp.simplify(
+    ecuacion_rotada_prueba.coeff(u*v)
+) == 0, "No se eliminó el término uv."
+
+# Comprobar que la ecuación rotada es la esperada
+assert sp.simplify(
+    ecuacion_rotada_prueba - (
+        5*u**2 + 3*v**2
+        + sp.sqrt(2)*v + 5*sp.sqrt(2)*u + 7
+    )
+) == 0, "La ecuación rotada no coincide con la esperada."
+```
+
+#### Prueba de validación
+
+```{python}
+# Ecuación de prueba inválida
+ecuacion_mala3 = "esto no es una ecuación de SymPy"
+
+# Comprobar que rotar_ecuacion rechaza la entrada
+try:
+    rotar_ecuacion(
+        ecuacion_mala3, x, y, u, v, angulo
+    )
+
+except TypeError as error:
+    assert str(error) == (
+        "La entrada debe ser una expresión o ecuación de SymPy."
+    )
+    print("Prueba superada: se rechazó la entrada incorrecta.")
+
+else:
+    assert False, "La función debió lanzar un TypeError."
+```
+
+### Assert `diccionario_de_partida`
+
+#### Prueba con nuestra ecuación
+
+```{python}
+from funciones import diccionario_de_partida
+datos_canonicos = diccionario_de_partida(
+    ecuacion_rotada, u, v
+)
+print(datos_canonicos)
+# Comprobar la ecuación canónica
+assert sp.simplify(
+    datos_canonicos["ecuacion_canonica"].lhs - v**2
+) == 0
+
+assert sp.simplify(
+    datos_canonicos["ecuacion_canonica"].rhs
+    - 4*sp.sqrt(2)*datos_canonicos["relacion_variables"].lhs
+) == 0
+
+# Comprobar la relación entre las variables
+assert sp.simplify(
+    datos_canonicos["relacion_variables"].rhs
+    - (u + 1/sp.sqrt(2))
+) == 0
+```
+
+#### Prueba con ecuación diferente
+
+```{python}
+# Parábola de prueba, rotada 45 grados
+ecuacion_prueba = (x-y)**2 + 4*(x+y) - 8
+
+# Calcular el ángulo
+angulo_prueba = calcular_angulo(1, -2, 1)
+
+# Rotar la ecuación
+ecuacion_rotada_prueba = rotar_ecuacion(
+    ecuacion_prueba, x, y, u, v, angulo_prueba
+)
+
+# Obtener el diccionario
+datos_prueba = diccionario_de_partida(
+    ecuacion_rotada_prueba, u, v
+)
+print(datos_prueba)
+# Validar que se obtuvo la relación esperada
+assert sp.simplify(
+    datos_prueba["relacion_variables"].rhs -
+    (u - sp.sqrt(2))
+) == 0, "1"
+
+# Validar la ecuación canónica
+assert sp.simplify(
+    datos_prueba["ecuacion_canonica"].lhs - v**2
+) == 0, "2"
+
+assert sp.simplify(
+    datos_prueba["ecuacion_canonica"].rhs -
+    (-2*sp.sqrt(2))*datos_prueba["relacion_variables"].lhs
+) == 0, "3"
+```
+
+#### Prueba de validación
+
+```{python}
+# Ecuación que no cumple la estructura admitida por la función
+ecuacion_mala4 = 4*x**2 + 2*x*y + 4*y**2 + 4*x + 6*y + 7
+
+# Intentar pasarla a la función debe producir un error
+try:
+    diccionario_de_partida(ecuacion_mala4, u, v)
+except ValueError:
+    print("Validación correcta: se rechazó una ecuación que no corresponde a una parábola horizontal de la forma admitida.")
+else:
+    assert False, "La función debería rechazar esta ecuación."
+```
+
+### Assert `obtener_parametro`
+
+#### Prueba con nuestra ecuación
+
+```{python}
+from funciones import calcular_parametro
+datos_partida =  diccionario_de_partida(
+    ecuacion_rotada, u, v
+)
+assert calcular_parametro(datos_partida, v) == sp.sqrt(2)
+
+```
+
+#### Prueba con ecuación diferente
+
+```{python}
+datos_prueba = diccionario_de_partida(ecuacion_rotada_prueba, u, v)
+
+assert calcular_parametro(datos_prueba, v) == -sp.sqrt(2)/2
+```
+
+#### Prueba de validación
+
+```{python}
+datos_malos = {
+    "relacion_variables": sp.Eq(w, u + 1)
+}
+
+try:
+    calcular_parametro(datos_malos, v)
+    assert False, "Debió generar un ValueError."
+except ValueError:
+    assert True
+```
+
+### Assert `obtener_vertice`
+
+#### Prueba con nuestra ecuación
+
+```{python}
+from funciones import obtener_vertice
+assert obtener_vertice(datos_partida, u, v) == (
+    -sp.sqrt(2)/2, 0
+)
+```
+
+#### Prueba con ecuación diferente
+
+```{python}
+assert obtener_vertice(datos_prueba, u, v) == (
+    sp.sqrt(2), 0
+)
+```
+
+#### Prueba de validación
+
+```{python}
+datos_malos = {
+    "ecuacion_canonica": sp.Eq(v**2, 4*sp.sqrt(2)*w)
+}
+
+try:
+    obtener_vertice(datos_malos, u, v)
+    assert False, "Debió generar un ValueError."
+except ValueError:
+    assert True
+```
+
+### Assert `obtener_foco`
+
+#### Prueba con nuestra ecuación
+
+```{python}
+from funciones import obtener_foco
+
+vertice = obtener_vertice(datos_partida, u, v)
+parametro = calcular_parametro(datos_partida, v)
+
+assert obtener_foco(vertice, parametro) == (
+    sp.sqrt(2)/2, 0
+)
+```
+
+#### Prueba con ecuación diferente
+
+```{python}
+vertice_prueba = obtener_vertice(datos_prueba, u, v)
+parametro_prueba = calcular_parametro(datos_prueba, v)
+
+assert obtener_foco(vertice_prueba, parametro_prueba) == (
+    sp.sqrt(2)/2, 0
+)
+```
+
+#### Prueba de validación
+
+```{python}
+try:
+    obtener_foco((1,), sp.sqrt(2))
+    assert False, "Debió generar un ValueError."
+except ValueError:
+    assert True
+```
+
+### Assert `obtener_directriz`
+
+#### Prueba con nuestra ecuación
+
+```{python}
+from funciones import obtener_directriz
+vertice = obtener_vertice(datos_partida, u, v)
+parametro = calcular_parametro(datos_partida, v)
+assert obtener_directriz(vertice, parametro, u) == sp.Eq(
+    u, -3*sp.sqrt(2)/2
+)
+```
+
+#### Prueba con ecuación diferente
+
+```{python}
+vertice_prueba = obtener_vertice(datos_prueba, u, v)
+parametro_prueba = calcular_parametro(datos_prueba, v)
+assert obtener_directriz(
+    vertice_prueba, parametro_prueba, u
+) == sp.Eq(u, 3*sp.sqrt(2)/2)
+```
+
+#### Prueba de validación
+
+```{python}
+try:
+    obtener_directriz((1,), sp.sqrt(2), u)
+    assert False, "Debió generar un ValueError."
+except ValueError:
+    assert True
+```
+
+### Assert `obtener_eje`
+
+#### Prueba con nuestra ecuación
+
+```{python}
+from funciones import obtener_eje_simetria
+vertice = obtener_vertice(datos_partida, u, v)
+assert obtener_eje_simetria(vertice, v) == sp.Eq(v, 0)
+```
+
+#### Prueba con ecuación diferente
+
+```{python}
+vertice_prueba = obtener_vertice(datos_prueba, u, v)
+assert obtener_eje_simetria(vertice_prueba, v) == sp.Eq(v, 0)
+```
+
+#### Prueba de validación
+
+```{python}
+try:
+    obtener_eje_simetria((1,), v)
+    assert False, "Debió generar un ValueError."
+except ValueError:
+    assert True
+```
+
+## Clasificación
+
+```{python}
+# Obtener los coeficientes de la ecuación
+A, B, C, D, E, F = obtener_coeficientes(ecuacion, x, y)
+
+# Calcular el discriminante
+discriminante = sp.simplify(B**2 - 4*A*C)
+
+# Obtener la clasificación
+tipo_conica = clasificar_conica(ecuacion, x, y)
+```
+
+Para clasificar la cónica utilizamos el discriminante: $$ \Delta = B^2 - 4AC $$ En nuestra ecuación, los coeficientes son $A=1$, $B=-2$ y $C=1$. Al sustituir: $$ \Delta=(-2)^2-4(1)(1)=0 $$ Por lo tanto, la cónica es una **parábola**.
+
+## Rotación de ejes
+
+Nuestra cónica cumple que A=C por lo que la estrategia seleccionada para eliminar el término mixto es:
+
+$$(C-A)sen(2\theta)B\cos(2\theta)=0$$
+
+```{python}
+angulo = calcular_angulo(A, B, C)
+
+display(Math(
+    r"\theta = " + sp.latex(angulo)
+))
+```
+
+Para realizar la rotación utilizamos las siguientes ecuaciones de transformación de coordenadas: $$ x=u\cos(\theta)-v\operatorname{sen}(\theta) $$$$ y=u\operatorname{sen}(\theta)+v\cos(\theta) $$Estas expresiones permiten representar las coordenadas originales ((x,y)) en función de las nuevas coordenadas rotadas ((u,v)).
+
+```{python}
+ecuacion_rotada = rotar_ecuacion(
+    ecuacion, x, y, u, v, angulo
+)
+
+display(Math(
+    sp.latex(sp.Eq(ecuacion_rotada, 0))
+))
+```
+
+Observamos que el término mixto (uv) ha desaparecido.
+
+## Forma canónica
+
+```{python}
+ecuacion_canonica = datos_partida["ecuacion_canonica"]
+relacion_variables = datos_partida["relacion_variables"]
+
+# Sustituir w por su expresión en términos de u
+ecuacion_sustituida = ecuacion_canonica.subs(
+    relacion_variables.lhs,
+    relacion_variables.rhs
+)
+
+print("Ecuación canónica:")
+
+from IPython.display import display, Math
+
+display(Math(sp.latex(ecuacion_sustituida)))
+```
+
+La ecuación canónica de la parábola, expresada en términos de las coordenadas rotadas, es: $$ v^2=4\sqrt{2}\left(u+\frac{\sqrt{2}}{2}\right) $$
+
+## Elementos
+
+### Parámetro
+
+```{python}
+# Calcular el parámetro de la parábola
+parametro = calcular_parametro(datos_partida, v)
+
+display(Math(
+    r"p = " + sp.latex(parametro)
+))
+```
+
+La rotación de ejes conserva las distancia. Por lo tanto, el parámetro de la parábola mantiene su magnitud en el sistema de coordenadas original.
+
+### Vértices
+
+#### Sistema de coordenadas rotado
+
+```{python}
+# Obtener el vértice en las coordenadas rotadas
+vertice_rotado = obtener_vertice(datos_partida, u, v)
+
+display(Math(
+    r"V_{uv} = \left(" +
+    sp.latex(vertice_rotado[0]) + r", " +
+    sp.latex(vertice_rotado[1]) + r"\right)"
+))
+```
+
+#### Sistema de coordenadas original
+
+```{python}
+# Obtener las coordenadas originales del vértice
+vertice_original = (
+    sp.simplify(
+        vertice_rotado[0]*sp.cos(angulo)
+        - vertice_rotado[1]*sp.sin(angulo)
+    ),
+    sp.simplify(
+        vertice_rotado[0]*sp.sin(angulo)
+        + vertice_rotado[1]*sp.cos(angulo)
+    )
+)
+
+# Mostrar el resultado
+display(Math(
+    r"V_{xy} = \left(" +
+    sp.latex(vertice_original[0]) + r", " +
+    sp.latex(vertice_original[1]) + r"\right)"
+))
+```
+
+### Foco
+
+#### Sistema de coordenadas rotado
+
+```{python}
+# Obtener el foco en las coordenadas rotadas
+foco_rotado = obtener_foco(vertice_rotado, parametro)
+
+display(Math(
+    r"F_{uv} = \left(" +
+    sp.latex(foco_rotado[0]) + r", " +
+    sp.latex(foco_rotado[1]) + r"\right)"
+))
+```
+
+#### Sistema de coordenadas original
+
+```{python}
+# Obtener las coordenadas originales del foco
+foco_original = (
+    sp.simplify(
+        foco_rotado[0]*sp.cos(angulo)
+        - foco_rotado[1]*sp.sin(angulo)
+    ),
+    sp.simplify(
+        foco_rotado[0]*sp.sin(angulo)
+        + foco_rotado[1]*sp.cos(angulo)
+    )
+)
+
+display(Math(
+    r"F_{xy} = \left(" +
+    sp.latex(foco_original[0]) + r", " +
+    sp.latex(foco_original[1]) + r"\right)"
+))
+```
+
+### Directriz
+
+#### Sistema de coordenadas rotado
+
+```{python}
+# Obtener la directriz en las coordenadas rotadas
+directriz_rotada = obtener_directriz(
+    vertice_rotado, parametro, u
+)
+
+display(Math(sp.latex(directriz_rotada)))
+```
+
+#### Sistema de coordenadas original
+
+```{python}
+# Transformar la directriz a las coordenadas originales
+directriz_original = sp.Eq(
+    x*sp.cos(angulo) + y*sp.sin(angulo),
+    directriz_rotada.rhs
+)
+
+directriz_original = sp.simplify(directriz_original)
+
+display(Math(sp.latex(directriz_original)))
+```
+
+### Eje
+
+#### Sistema de coordenadas rotado
+
+```{python}
+# Obtener el eje de simetría en las coordenadas rotadas
+eje_rotado = obtener_eje_simetria(vertice_rotado, v)
+
+display(Math(sp.latex(eje_rotado)))
+```
+
+#### Sistema de coordenadas original
+
+```{python}
+# Transformar el eje de simetría a las coordenadas originales
+eje_original = sp.Eq(
+    -x*sp.sin(angulo) + y*sp.cos(angulo),
+    eje_rotado.rhs
+)
+
+eje_original = sp.simplify(eje_original)
+
+display(Math(sp.latex(eje_original)))
+```
+
+## Resultados
+
+```{python}
+#| echo: false
+from IPython.display import display, HTML
+eje_original = sp.Eq(
+    -x*sp.sin(angulo) + y*sp.cos(angulo),
+    eje_rotado.rhs
+)
+
+eje_original = sp.simplify(eje_original)
+
+elementos = [
+    ("Parámetro", parametro, parametro),
+    ("Vértice", vertice_rotado, vertice_original),
+    ("Foco", foco_rotado, foco_original),
+    ("Directriz", directriz_rotada, directriz_original),
+    ("Eje de simetría", eje_rotado, eje_original)
+]
+
+filas = ""
+
+for nombre, rotado, original in elementos:
+
+    if nombre == "Parámetro":
+        rotado_latex = sp.latex(rotado)
+        original_latex = sp.latex(original)
+
+    elif nombre in ["Vértice", "Foco"]:
+        rotado_latex = (
+            r"\left(" + sp.latex(rotado[0]) +
+            r", " + sp.latex(rotado[1]) + r"\right)"
+        )
+        original_latex = (
+            r"\left(" + sp.latex(original[0]) +
+            r", " + sp.latex(original[1]) + r"\right)"
+        )
+
+    else:
+        rotado_latex = sp.latex(rotado)
+        original_latex = sp.latex(original)
+
+    filas += f"""
+    <tr>
+        <td>{nombre}</td>
+        <td>\\({rotado_latex}\\)</td>
+        <td>\\({original_latex}\\)</td>
+    </tr>
+    """
+
+tabla_html = f"""
+<table>
+    <thead>
+        <tr>
+            <th>Elemento</th>
+            <th>Coordenadas rotadas (u, v)</th>
+            <th>Coordenadas originales (x, y)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {filas}
+    </tbody>
+</table>
+"""
+
+display(HTML(tabla_html))
 ```

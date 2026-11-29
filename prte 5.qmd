@@ -1,0 +1,95 @@
+---
+
+---
+
+---
+title: "Visualización de la cónica $x^2 - 2xy + y^2 - 8x - 8y = 0$"
+lang: es
+format:
+  html:
+    code-fold: true
+jupyter: python3
+---
+
+## Datos de la cónica
+
+La ecuación tiene $A = C = 1$ y $B = -2$, con *discriminante* $B^2 - 4AC = 0$, por lo tanto, es una *parábola*. Como los coeficientes $A = C$, el **ángulo de rotación** es $\theta = 45^\circ$ y la forma *canónica* en $(u, v)$ es $v^2 = 4\sqrt{2}\,u$.
+
+```{python}
+#| label: setup
+import numpy as np
+import matplotlib.pyplot as plt
+
+theta = np.pi / 4
+R = np.array([[np.cos(theta), -np.sin(theta)],
+              [np.sin(theta),  np.cos(theta)]])
+
+def F(x, y):
+    return x**2 - 2*x*y + y**2 - 8*x - 8*y
+
+t = np.linspace(-12, 12, 1201)
+U, V = t**2 / (4*np.sqrt(2)), t          # v^2 = 4*sqrt(2)*u
+X, Y = R @ np.vstack([U, V])             # girar theta
+```
+
+## Curva original con ejes girados
+
+```{python}
+#| label: fig-curva
+#| fig-cap: "Parábola $x^2 - 2xy + y^2 - 8x - 8y = 0$ en el plano $(x, y)$, con el eje de simetría $y = x$, el foco $(1, 1)$ y la directriz $x + y = -2$."
+fig, ax = plt.subplots(figsize=(5, 5))
+ax.plot(X, Y, label="parábola")
+ax.axline((0, 0), slope=1, color="gray", ls="--", label="eje $y = x$")
+ax.axline((-2, 0), slope=-1, color="red", ls=":", label="directriz $x + y = -2$")
+ax.plot(1, 1, "ko", label="foco $(1, 1)$")
+ax.set_xlim(-6, 30); ax.set_ylim(-6, 30)
+ax.set_aspect("equal"); ax.grid(alpha=.3); ax.legend(fontsize=8)
+ax.set_xlabel("$x$"); ax.set_ylabel("$y$")
+plt.show()
+```
+
+En @fig-curva se ve que la parábola abre hacia la dirección $(1, 1)$, simétrica respecto de la recta $y = x$.
+
+## Comprobación de la rotación
+
+```{python}
+#| label: fig-error
+#| fig-cap: "Error $|F(x, y)|$ de los puntos de la forma canónica girada $45^\\circ$, en función del parámetro $t$."
+err = np.abs(F(X, Y))
+emax = err.max()
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.semilogy(t, err + 1e-18)
+ax.set_xlabel("$t$"); ax.set_ylabel("$|F(x, y)|$"); ax.grid(alpha=.3)
+plt.show()
+```
+
+```{python}
+#| echo: false
+from IPython.display import Markdown
+Markdown(f"**Error máximo:** $|F|_{{\\max}} = {emax:.2e}$.")
+```
+
+**Interpretación.** @fig-error muestra que el error crece con $|t|$ pero se mantiene en el orden de $10^{-12}$, mientras que $x$ y $y$ llegan a decenas. Es error de redondeo de doble precisión, no de modelo: los puntos girados caen sobre la curva original, lo que confirma que $\theta = 45^\circ$ es la elección correcta para el caso $A = C$.
+
+## Lugar geométrico
+
+La parábola es el conjunto de puntos equidistantes del foco $(1, 1)$ y de la directriz $x + y + 2 = 0$.
+
+```{python}
+#| label: fig-lugar
+#| fig-cap: "Diferencia entre la distancia al foco y la distancia a la directriz, evaluada sobre la curva."
+d_foco = np.hypot(X - 1, Y - 1)
+d_dir = np.abs(X + Y + 2) / np.sqrt(2)
+dif = np.abs(d_foco - d_dir)
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.semilogy(t, dif + 1e-18)
+ax.set_xlabel("$t$"); ax.set_ylabel("$|d_F - d_D|$"); ax.grid(alpha=.3)
+plt.show()
+```
+
+```{python}
+#| echo: false
+Markdown(f"**Máxima diferencia:** $|d_F - d_D|_{{\\max}} = {dif.max():.2e}$.")
+```
+
+**Interpretación.** @fig-lugar indica que la diferencia es del orden del error numérico, así que todos los puntos de la curva cumplen la definición de parábola como lugar geométrico.

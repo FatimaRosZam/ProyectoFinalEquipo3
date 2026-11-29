@@ -132,112 +132,77 @@ window.Quarto = {
 
 <hr>
 <hr>
-<section id="datos-de-la-cónica" class="level2">
-<h2 class="anchored" data-anchor-id="datos-de-la-cónica">Datos de la cónica</h2>
-<p>La ecuación tiene <span class="math inline">\(A = C = 1\)</span> y <span class="math inline">\(B = -2\)</span>, con <em>discriminante</em> <span class="math inline">\(B^2 - 4AC = 0\)</span>, por lo tanto, es una <em>parábola</em>. Como los coeficientes <span class="math inline">\(A = C\)</span>, el <strong>ángulo de rotación</strong> es <span class="math inline">\(\theta = 45^\circ\)</span> y la forma <em>canónica</em> en <span class="math inline">\((u, v)\)</span> es <span class="math inline">\(v^2 = 4\sqrt{2}\,u\)</span>.</p>
-<div id="setup" class="cell" data-execution_count="1">
+<div id="4130d560" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.pi <span class="op">/</span> <span class="dv">4</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> np.array([[np.cos(theta), <span class="op">-</span>np.sin(theta)],</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>              [np.sin(theta),  np.cos(theta)]])</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> F(x, y):</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">2</span><span class="op">*</span>x<span class="op">*</span>y <span class="op">+</span> y<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">8</span><span class="op">*</span>x <span class="op">-</span> <span class="dv">8</span><span class="op">*</span>y</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">12</span>, <span class="dv">12</span>, <span class="dv">1201</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>U, V <span class="op">=</span> t<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>np.sqrt(<span class="dv">2</span>)), t          <span class="co"># v^2 = 4*sqrt(2)*u</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> R <span class="op">@</span> np.vstack([U, V])             <span class="co"># girar theta</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Funciones del material ----------</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> distancia2(P, Q):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Cuadrado de la distancia entre los puntos P y Q."""</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (P[<span class="dv">0</span>] <span class="op">-</span> Q[<span class="dv">0</span>])<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (P[<span class="dv">1</span>] <span class="op">-</span> Q[<span class="dv">1</span>])<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> distancia2_recta(P, a, b, c):</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Cuadrado de la distancia de P a la recta a*x + b*y + c = 0."""</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (a<span class="op">*</span>P[<span class="dv">0</span>] <span class="op">+</span> b<span class="op">*</span>P[<span class="dv">1</span>] <span class="op">+</span> c)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (a<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> b<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Datos de la Parte 5 ----------</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.pi <span class="op">/</span> <span class="dv">4</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> np.array([[np.cos(theta), <span class="op">-</span>np.sin(theta)],</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>              [np.sin(theta),  np.cos(theta)]])</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">12</span>, <span class="dv">12</span>, <span class="dv">1201</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>U, V <span class="op">=</span> t<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>np.sqrt(<span class="dv">2</span>)), t          <span class="co"># forma canónica v^2 = 4*sqrt(2)*u</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> R <span class="op">@</span> np.vstack([U, V])             <span class="co"># curva girada 45°</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Foco y directriz: canónico (p, 0), u = -p con p = sqrt(2), girados con R</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>foco <span class="op">=</span> R <span class="op">@</span> np.array([np.sqrt(<span class="dv">2</span>), <span class="fl">0.0</span>])   <span class="co"># = (1, 1)</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># directriz: x + y + 2 = 0</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Paso 1 y 2: condición y SymPy ----------</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> sp.symbols(<span class="st">"x y"</span>, real<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> (x, y)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>condicion <span class="op">=</span> distancia2(P, (<span class="dv">1</span>, <span class="dv">1</span>)) <span class="op">-</span> distancia2_recta(P, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>ecuacion <span class="op">=</span> sp.expand(<span class="dv">2</span> <span class="op">*</span> condicion)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ecuacion, <span class="st">"= 0"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"¿Es la ecuación original?"</span>,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>      sp.simplify(ecuacion <span class="op">-</span> (x<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">2</span><span class="op">*</span>x<span class="op">*</span>y <span class="op">+</span> y<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">8</span><span class="op">*</span>x <span class="op">-</span> <span class="dv">8</span><span class="op">*</span>y)) <span class="op">==</span> <span class="dv">0</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Paso 3: comprobación numérica ----------</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>puntos <span class="op">=</span> np.vstack([X, Y]).T</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>d_foco <span class="op">=</span> np.linalg.norm(puntos <span class="op">-</span> foco, axis<span class="op">=</span><span class="dv">1</span>)               <span class="co"># d(P, F)</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>d_dir <span class="op">=</span> np.<span class="bu">abs</span>(puntos.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">+</span> <span class="dv">2</span>) <span class="op">/</span> np.sqrt(<span class="dv">2</span>)          <span class="co"># d(P, directriz)</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Diferencia máxima:"</span>, np.<span class="bu">abs</span>(d_foco <span class="op">-</span> d_dir).<span class="bu">max</span>())</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Gráfica ----------</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>t0 <span class="op">=</span> <span class="fl">5.0</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>Px, Py <span class="op">=</span> R <span class="op">@</span> np.array([t0<span class="op">**</span><span class="dv">2</span><span class="op">/</span>(<span class="dv">4</span><span class="op">*</span>np.sqrt(<span class="dv">2</span>)), t0])           <span class="co"># un punto de la curva</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> (Px <span class="op">+</span> Py <span class="op">+</span> <span class="dv">2</span>) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>pie <span class="op">=</span> (Px <span class="op">-</span> k, Py <span class="op">-</span> k)                                       <span class="co"># pie de la perpendicular</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>))</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>ax.plot(X, Y, label<span class="op">=</span><span class="st">"parábola"</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>ax.axline((<span class="op">-</span><span class="dv">2</span>, <span class="dv">0</span>), slope<span class="op">=-</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"tab:green"</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"directriz $x + y = -2$"</span>)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>foco, color<span class="op">=</span><span class="st">"tab:red"</span>, zorder<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="st">"foco $(1, 1)$"</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>ax.plot([Px, foco[<span class="dv">0</span>]], [Py, foco[<span class="dv">1</span>]], <span class="st">"r--"</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>ax.plot([Px, pie[<span class="dv">0</span>]], [Py, pie[<span class="dv">1</span>]], <span class="st">"g--"</span>)</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>ax.scatter([Px], [Py], color<span class="op">=</span><span class="st">"black"</span>, zorder<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">6</span>, <span class="dv">24</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="dv">6</span>, <span class="dv">24</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">.3</span>)<span class="op">;</span> ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>x**2 - 2*x*y - 8*x + y**2 - 8*y = 0
+¿Es la ecuación original? True
+Diferencia máxima: 7.105427357601002e-15</code></pre>
 </div>
-</section>
-<section id="curva-original-con-ejes-girados" class="level2">
-<h2 class="anchored" data-anchor-id="curva-original-con-ejes-girados">Curva original con ejes girados</h2>
-<div id="cell-fig-curva" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">5</span>))</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ax.plot(X, Y, label<span class="op">=</span><span class="st">"parábola"</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ax.axline((<span class="dv">0</span>, <span class="dv">0</span>), slope<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"gray"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"eje $y = x$"</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>ax.axline((<span class="op">-</span><span class="dv">2</span>, <span class="dv">0</span>), slope<span class="op">=-</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"red"</span>, ls<span class="op">=</span><span class="st">":"</span>, label<span class="op">=</span><span class="st">"directriz $x + y = -2$"</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>ax.plot(<span class="dv">1</span>, <span class="dv">1</span>, <span class="st">"ko"</span>, label<span class="op">=</span><span class="st">"foco $(1, 1)$"</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">6</span>, <span class="dv">30</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="dv">6</span>, <span class="dv">30</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">.3</span>)<span class="op">;</span> ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"$x$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"$y$"</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-<div id="fig-curva" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-curva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="prte%205_files/figure-html/fig-curva-output-1.png" width="445" height="435" class="figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-curva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Parábola <span class="math inline">\(x^2 - 2xy + y^2 - 8x - 8y = 0\)</span> en el plano <span class="math inline">\((x, y)\)</span>, con el eje de simetría <span class="math inline">\(y = x\)</span>, el foco <span class="math inline">\((1, 1)\)</span> y la directriz <span class="math inline">\(x + y = -2\)</span>.
-</figcaption>
+<div>
+<figure class="figure">
+<p><img src="prte%205_files/figure-html/cell-2-output-2.png" width="492" height="485" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>En <a href="#fig-curva" class="quarto-xref">Figure&nbsp;1</a> se ve que la parábola abre hacia la dirección <span class="math inline">\((1, 1)\)</span>, simétrica respecto de la recta <span class="math inline">\(y = x\)</span>.</p>
-</section>
-<section id="comprobación-de-la-rotación" class="level2">
-<h2 class="anchored" data-anchor-id="comprobación-de-la-rotación">Comprobación de la rotación</h2>
-<div id="cell-fig-error" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>err <span class="op">=</span> np.<span class="bu">abs</span>(F(X, Y))</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>emax <span class="op">=</span> err.<span class="bu">max</span>()</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>ax.semilogy(t, err <span class="op">+</span> <span class="fl">1e-18</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"$t$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"$|F(x, y)|$"</span>)<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">.3</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div id="fig-error" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="prte%205_files/figure-html/fig-error-output-1.png" width="532" height="282" class="figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Error <span class="math inline">\(|F(x, y)|\)</span> de los puntos de la forma canónica girada <span class="math inline">\(45^\circ\)</span>, en función del parámetro <span class="math inline">\(t\)</span>.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div id="ce526f6c" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
-<p><strong>Error máximo:</strong> <span class="math inline">\(|F|_{\max} = 1.71e-13\)</span>.</p>
-</div>
-</div>
-<p><strong>Interpretación.</strong> <a href="#fig-error" class="quarto-xref">Figure&nbsp;2</a> muestra que el error crece con <span class="math inline">\(|t|\)</span> pero se mantiene en el orden de <span class="math inline">\(10^{-12}\)</span>, mientras que <span class="math inline">\(x\)</span> y <span class="math inline">\(y\)</span> llegan a decenas. Es error de redondeo de doble precisión, no de modelo: los puntos girados caen sobre la curva original, lo que confirma que <span class="math inline">\(\theta = 45^\circ\)</span> es la elección correcta para el caso <span class="math inline">\(A = C\)</span>.</p>
-</section>
-<section id="lugar-geométrico" class="level2">
-<h2 class="anchored" data-anchor-id="lugar-geométrico">Lugar geométrico</h2>
-<p>La parábola es el conjunto de puntos equidistantes del foco <span class="math inline">\((1, 1)\)</span> y de la directriz <span class="math inline">\(x + y + 2 = 0\)</span>.</p>
-<div id="cell-fig-lugar" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>d_foco <span class="op">=</span> np.hypot(X <span class="op">-</span> <span class="dv">1</span>, Y <span class="op">-</span> <span class="dv">1</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>d_dir <span class="op">=</span> np.<span class="bu">abs</span>(X <span class="op">+</span> Y <span class="op">+</span> <span class="dv">2</span>) <span class="op">/</span> np.sqrt(<span class="dv">2</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>dif <span class="op">=</span> np.<span class="bu">abs</span>(d_foco <span class="op">-</span> d_dir)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ax.semilogy(t, dif <span class="op">+</span> <span class="fl">1e-18</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"$t$"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"$|d_F - d_D|$"</span>)<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">.3</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div id="fig-lugar" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-lugar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="prte%205_files/figure-html/fig-lugar-output-1.png" width="532" height="286" class="figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lugar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Diferencia entre la distancia al foco y la distancia a la directriz, evaluada sobre la curva.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div id="6f9eb1d2" class="cell" data-execution_count="6">
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
-<p><strong>Máxima diferencia:</strong> <span class="math inline">\(|d_F - d_D|_{\max} = 7.11e-15\)</span>.</p>
-</div>
-</div>
-<p><strong>Interpretación.</strong> <a href="#fig-lugar" class="quarto-xref">Figure&nbsp;3</a> indica que la diferencia es del orden del error numérico, así que todos los puntos de la curva cumplen la definición de parábola como lugar geométrico.</p>
-</section>
 
 </main>
 <!-- /main column -->

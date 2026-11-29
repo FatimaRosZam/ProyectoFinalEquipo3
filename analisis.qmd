@@ -569,7 +569,7 @@ from IPython.display import display, Math
 display(Math(sp.latex(ecuacion_sustituida)))
 ```
 
-La ecuación canónica de la parábola, expresada en términos de las coordenadas rotadas, es: $$ v^2=4\sqrt{2}\left(u+\frac{\sqrt{2}}{2}\right) $$
+La ecuación canónica de la parábola, expresada en términos de las coordenadas rotadas, es: $$ v^2=4\sqrt{2}u $$
 
 ## Elementos
 

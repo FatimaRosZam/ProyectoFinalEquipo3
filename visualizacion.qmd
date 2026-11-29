@@ -26,6 +26,12 @@ y = np.linspace(-15, 15, 600)
 
 # Creamos una malla de puntos
 X, Y = np.meshgrid(x, y)
+
+from matplotlib.lines import Line2D
+handles, labels = ax.get_legend_handles_labels()
+handles.insert(0, Line2D([0], [0], color="purple"))
+labels.insert(0, "Parábola")
+plt.legend(handles, labels, loc="upper left", bbox_to_anchor=(1.02, 1))
 ```
 
 ```{python}

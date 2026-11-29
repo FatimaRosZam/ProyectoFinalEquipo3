@@ -7,7 +7,7 @@ jupyter: python3
 
 # **Análisis algebraico**
 
-La ecuación de la cónica que se analizará es: $$ x^2-2xy+y^2-8x-8y-8=0 $$
+La ecuación de la cónica que se analizará es: $$ x^2-2xy+y^2-8x-8y=0 $$
 
 ## Funciones
 
@@ -45,7 +45,7 @@ w = sp.symbols('w')
 theta = sp.symbols('theta', real=True)
 
 # Ecuación asignada
-ecuacion = x**2 - 2*x*y + y**2 - 8*x - 8*y - 8
+ecuacion = x**2 - 2*x*y + y**2 - 8*x - 8*y
 
 # Obtener los coeficientes de la ecuación
 A, B, C, D, E, F = obtener_coeficientes(ecuacion, x, y)
@@ -196,10 +196,12 @@ else:
 ```{python}
 from funciones import obtener_coeficientes, calcular_angulo, rotar_ecuacion
 
-ecuacion_rotada = rotar_ecuacion(ecuacion, x, y, u, v, angulo)
+ecuacion_rotada = rotar_ecuacion(
+    ecuacion, x, y, u, v, angulo
+)
 
 # Ecuación rotada que esperamos obtener
-resultado_esperado = 2*v**2 - 8*sp.sqrt(2)*u - 8
+resultado_esperado = 2*v**2 - 8*sp.sqrt(2)*u
 
 # Comprobar que la ecuación obtenida sea la esperada
 assert sp.simplify(
@@ -268,10 +270,13 @@ else:
 
 ```{python}
 from funciones import diccionario_de_partida
+
 datos_canonicos = diccionario_de_partida(
     ecuacion_rotada, u, v
 )
+
 print(datos_canonicos)
+
 # Comprobar la ecuación canónica
 assert sp.simplify(
     datos_canonicos["ecuacion_canonica"].lhs - v**2
@@ -284,8 +289,7 @@ assert sp.simplify(
 
 # Comprobar la relación entre las variables
 assert sp.simplify(
-    datos_canonicos["relacion_variables"].rhs
-    - (u + 1/sp.sqrt(2))
+    datos_canonicos["relacion_variables"].rhs - u
 ) == 0
 ```
 
@@ -381,8 +385,7 @@ except ValueError:
 
 ```{python}
 from funciones import obtener_vertice
-assert obtener_vertice(datos_partida, u, v) == (
-    -sp.sqrt(2)/2, 0
+assert obtener_vertice(datos_partida, u, v) == (0,0
 )
 ```
 
@@ -419,7 +422,7 @@ vertice = obtener_vertice(datos_partida, u, v)
 parametro = calcular_parametro(datos_partida, v)
 
 assert obtener_foco(vertice, parametro) == (
-    sp.sqrt(2)/2, 0
+    sp.sqrt(2), 0
 )
 ```
 
@@ -453,7 +456,7 @@ from funciones import obtener_directriz
 vertice = obtener_vertice(datos_partida, u, v)
 parametro = calcular_parametro(datos_partida, v)
 assert obtener_directriz(vertice, parametro, u) == sp.Eq(
-    u, -3*sp.sqrt(2)/2
+    u, -sp.sqrt(2)
 )
 ```
 

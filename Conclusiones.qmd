@@ -11,4 +11,4 @@
 | Fatima Rosales | Sitio web, funciones y análisis ([funciones.py](funciones.py),[analisis.qmd](analisis.qmd)) |
 | Ximena Vázquez | Simulación con montecarlo y conclusiones ([Montecarlo.qmd](Montecarlo.qmd) |
 
-## Conclusiones
+## Referencias

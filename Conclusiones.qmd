@@ -1,6 +1,14 @@
+## Conclusiones
+
+## Lo que aprendimos
+
+## Distribución del trabajo
+
 | Integrante | Contribución |
 |---|---|
 | Paulina Benitez | Visualización 2D y 3D |
 | Constanza Sepulveda | Transformación y lugar geométrico |
-| Fatima Rosales | Sitio web, funciones y análisis |
-| Ximena Vázquez | Simulación con montecarlo |
+| Fatima Rosales | Sitio web, funciones y análisis ([funciones.py](funciones.py),[analisis.qmd](analisis.qmd)) |
+| Ximena Vázquez | Simulación con montecarlo y conclusiones ([Montecarlo.qmd](Montecarlo.qmd) |
+
+## Conclusiones

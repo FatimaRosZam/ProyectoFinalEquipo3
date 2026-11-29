@@ -238,3 +238,55 @@ Markdown(f"**Diferencia máxima:** $|d_F - d_D|_{{\\max}} = {dif.max():.2e}$ en 
 
 **Interpretación.** SymPy muestra que la condición $d(P, F)^2 = d(P, \text{directriz})^2$ produce exactamente la ecuación original. En @fig-lugar las dos distancias coinciden en el punto $P$, y numéricamente la diferencia es del orden de $10^{-14}$ en todos los puntos de la curva (redondeo de doble precisión). Por tanto, los puntos de la Parte 5 cumplen la definición de parábola como lugar geométrico, con foco $(1, 1)$ y directriz $x + y = -2$, lo que es consistente con el discriminante $B^2 - 4AC = 0$.
 
+## Parte 8. Visualización 3D interactiva
+
+La parábola es la **curva de nivel 0** de la superficie
+
+$$z = F(x, y) = x^2 - 2xy + y^2 - 8x - 8y,$$
+
+es decir, la intersección de esta superficie con el plano $z = 0$, como se observa
+en la @fig-parabola3d.
+
+```{python}
+#| label: fig-parabola3d
+#| fig-cap: 'La parábola como intersección de la superficie con el plano.'
+
+import numpy as np
+import plotly.graph_objects as go
+
+# Superficie z = F(x, y)
+x = np.linspace(-8, 8, 100)
+X, Y = np.meshgrid(x, x)
+Z = X**2 - 2*X*Y + Y**2 - 8*X - 8*Y
+
+# Puntos de la parábola: v² = 4pu, rotados un ángulo theta
+theta = np.pi / 4
+p = 2 ** 0.5
+v = np.linspace(-5.6, 5.6, 200)
+u = v**2 / (4 * p)
+xc = u * np.cos(theta) - v * np.sin(theta)
+yc = u * np.sin(theta) + v * np.cos(theta)
+
+fig = go.Figure()
+
+# Superficie con curvas de nivel
+fig.add_trace(go.Surface(x=X, y=Y, z=Z, colorscale="Viridis", opacity=0.8,
+                         contours={"z": {"show": True, "usecolormap": True,
+                                         "project_z": True}},
+                         name="Superficie"))
+
+# Plano z = 0
+fig.add_trace(go.Surface(x=X, y=Y, z=0 * Z, colorscale="Blues", opacity=0.3,
+                         showscale=False, name="Plano z = 0"))
+
+# Parábola: intersección de la superficie con el plano
+fig.add_trace(go.Scatter3d(x=xc, y=yc, z=0 * v, mode="lines",
+                           line={"width": 6, "color": "red"}, name="Parábola"))
+
+fig.update_layout(title="La parábola como curva de nivel cero",
+                  width=650, height=550)
+fig.show()
+```
+
+Sobre el plano se cumple $F(x, y) > 0$ y debajo de él $F(x, y) < 0$. Donde la
+superficie corta al plano se cumple $F(x, y) = 0$: esa curva es nuestra parábola.

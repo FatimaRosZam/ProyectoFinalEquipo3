@@ -1,14 +1,33 @@
 ## Conclusiones
 
 ## Lo que aprendimos
+# Conclusiones
+
+## Lo que aprendimos
+
+- Clasificamos nuestra cónica con ayuda de nuestro discriminante B^2 - 4AC = (-2)^2 - 4(1)(1) = 0
+
+Con esto supimos que era una parábola, sin necesidad de graficarla.
+- Como se cumple que A = C, se utiliza un θ = 45 para eliminar el término xy. Al rotar los ejes, la ecuación quedó sin término mixto y la pudimos pasar a su forma canónica:
+
+v^2 = 4√2 u
+
+- La matriz de rotación de NumPy confirmó el resultado: la parábola canónica girada coincide con la ecuación original con un error de 10^-12.
+- Comprobamos numéricamente la definición de la parábola: la distancia al foco es igual a la distancia a la directriz en todos los puntos, con un error de 10^-15. Lo mismo pasó con la rotación: al girar los puntos de la forma canónica, la diferencia con la curva original fue de 10^-12.
+- Con el método Monte Carlo se estimó el área entre la parábola y su lado recto. Con una caja de área 8 y 200,000 puntos de estimación, con un error de 0.0230 el cual va disminuyendo como 1/√n cuando aumentamos los puntos.
+- Al tener como determinante 1 en las rotaciones se conservan las áreas además que esto no solo simplificó la ecuación, sino que nos permitió entender la parábola completa
+
 
 ## Distribución del trabajo
 
 | Integrante | Contribución |
 |---|---|
-| Paulina Benitez | Visualización 2D y 3D |
-| Constanza Sepulveda | Transformación y lugar geométrico |
+| Paulina Benitez | Visualización 2D y 3D ([visualizacion.qmd](visualizacion.qmd),[visualizacion.html](visualizacion.html)) |
+| Constanza Sepulveda | Transformaciones y lugar geométrico ([prte 5.qmd](prte 5.qmd)) |
 | Fatima Rosales | Sitio web, funciones y análisis ([funciones.py](funciones.py),[analisis.qmd](analisis.qmd)) |
-| Ximena Vázquez | Simulación con montecarlo y conclusiones ([Montecarlo.qmd](Montecarlo.qmd) |
+| Ximena Vázquez | Simulación con montecarlo y conclusiones ([Montecarlo.qmd](Montecarlo.qmd)) |
 
 ## Referencias
+
+- Apuntes de Geometría analítica, semestre 2027-1
+- Uso de inteligencia artificial: Se utilizó para el apoyo en la generación parcial y entendimiento de codigos

@@ -524,7 +524,7 @@ Para clasificar la cónica utilizamos el discriminante: $$ \Delta = B^2 - 4AC $$
 
 ## Rotación de ejes
 
-Nuestra cónica cumple que A=C por lo que la estrategia seleccionada para eliminar el término mixto es:
+Nuestra cónica cumple que **A=C** por lo que la estrategia seleccionada para eliminar el término mixto es:
 
 $$(C-A)sen(2\theta)B\cos(2\theta)=0$$
 
@@ -536,7 +536,7 @@ display(Math(
 ))
 ```
 
-Para realizar la rotación utilizamos las siguientes ecuaciones de transformación de coordenadas: $$ x=u\cos(\theta)-v\operatorname{sen}(\theta) $$$$ y=u\operatorname{sen}(\theta)+v\cos(\theta) $$Estas expresiones permiten representar las coordenadas originales ((x,y)) en función de las nuevas coordenadas rotadas ((u,v)).
+Para realizar la rotación utilizamos las siguientes ecuaciones de transformación de coordenadas: $$ x=u\cos(\theta)-v\operatorname{sen}(\theta) $$$$ y=u\operatorname{sen}(\theta)+v\cos(\theta) $$Estas expresiones permiten representar las coordenadas originales **(x , y)** en función de las nuevas coordenadas rotadas **(u , v)**.
 
 ```{python}
 ecuacion_rotada = rotar_ecuacion(

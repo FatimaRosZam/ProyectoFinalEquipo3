@@ -1,7 +1,7 @@
 ---
 title: "Inicio"
 format: html
-authors: "Constanza Sepúlveda Loera, Luisa Paulina "
+authors: "Constanza Sepúlveda Loera, Luisa Paulina, Ximena Vazquez Fátima Rosales Zamudio "
 editor: visual
 jupyter: python3
 ---
@@ -21,9 +21,7 @@ En nuestro proyecto analizamos una cónica aplicando los conocimientos obtenidos
 
 La cónica estudiada corresponde a la ecuación:
 
-\$\$\
-x\^2-2xy+y\^2-8x-8y=0\
-\$\$
+$$ x^2-2xy+y^2-8x-8y=0 $$
 
 ## Resumen de resultados
 
@@ -84,7 +82,7 @@ display(HTML(tabla_html))
 
 | Sección | Contenido |
 |:-----------------------------------|:-----------------------------------|
-| [Análisis](analisis.qmd) | Desarrollo algebraico y obtención de los elementos de la cónica. |
-| Visualización | \_\_\_\_\_ |
-| Simulación | \_\_\_\_\_ |
-| Conclusiones | \_\_\_\_\_ |
+| [Análisis](analisis.qmd) | Funciones, desarrollo algebraico y obtención de los elementos de la cónica. |
+| [Visualización](visualizacion.qmd) | Gráficas 3D y 2D, matriz de rotación y confirmación del lugar geométrico. |
+| [Simulación](simulacion.qmd) | Análisis con el método de Monte Carlo y su convergencia. |
+| [Conclusiones](conclusiones.qmd) | Resultados, referencias y distribución del trabajo. |

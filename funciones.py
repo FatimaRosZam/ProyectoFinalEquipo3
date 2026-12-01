@@ -205,7 +205,7 @@ def diccionario_de_partida(ecuacion_rotada, u, v):
         "ecuacion_canonica": ecuacion_canonica,
         "relacion_variables": relacion_variables
     }
-    
+
 def calcular_parametro(datos_partida, v):
     """
     Calcula el parámetro de una parábola a partir

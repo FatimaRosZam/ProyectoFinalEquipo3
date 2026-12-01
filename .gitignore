@@ -2,5 +2,8 @@
 __pycache__/
 *.quarto_ipynb
 *.quarto_ipynb_*
-
+/analisis.html
+/index.html
+/analisis_files/
+/index_files/
 

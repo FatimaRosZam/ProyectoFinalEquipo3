@@ -6,23 +6,85 @@ editor: visual
 jupyter: python3
 ---
 
-## Quarto
+## Presentación
 
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
-
-```{r}
-1 + 1
-```
-
-You can add options to executable code like this
-
-```{r}
+```{python}
 #| echo: false
-2 * 2
+
+import sympy as sp
+from IPython.display import display, HTML
+
+u, v = sp.symbols('u v')
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+En nuestro proyecto analizamos una cónica aplicando los conocimientos obtenidos en el curso de Taller de Cómputo y Geometría Analítica. Nos apoyamos en **SymPy** para el desarrollo algebraico, **NumPy** para el manejo de arreglos numéricos, y **Matplotlib** y **Plotly** para la visualización de resultados.
+
+La cónica estudiada corresponde a la ecuación:
+
+\$\$\
+x\^2-2xy+y\^2-8x-8y=0\
+\$\$
+
+## Resumen de resultados
+
+```{python}
+#| echo: false
+
+from IPython.display import display, HTML
+import sympy as sp
+
+# Elementos de la cónica en coordenadas rotadas
+elementos_rotados = [
+    ("Ángulo de rotación", sp.pi/4),
+    ("Ecuación canónica", sp.Eq(v**2, 4*sp.sqrt(2)*u)),
+    ("Parámetro", sp.sqrt(2)),
+    ("Vértice", (0, 0)),
+    ("Foco", (sp.sqrt(2), 0)),
+    ("Directriz", sp.Eq(u, -sp.sqrt(2))),
+    ("Eje de simetría", sp.Eq(v, 0))
+]
+
+filas = ""
+
+for nombre, resultado in elementos_rotados:
+
+    if nombre == "Vértice" or nombre == "Foco":
+        resultado_latex = (
+            r"\left(" + sp.latex(resultado[0]) +
+            r", " + sp.latex(resultado[1]) + r"\right)"
+        )
+    else:
+        resultado_latex = sp.latex(resultado)
+
+    filas += f"""
+    <tr>
+        <td>{nombre}</td>
+        <td>\\({resultado_latex}\\)</td>
+    </tr>
+    """
+
+tabla_html = f"""
+<table>
+    <thead>
+        <tr>
+            <th>Elemento</th>
+            <th>Resultado en coordenadas rotadas</th>
+        </tr>
+    </thead>
+    <tbody>
+        {filas}
+    </tbody>
+</table>
+"""
+
+display(HTML(tabla_html))
+```
+
+## Contenido del sitio
+
+| Sección | Contenido |
+|:-----------------------------------|:-----------------------------------|
+| [Análisis](analisis.qmd) | Desarrollo algebraico y obtención de los elementos de la cónica. |
+| Visualización | \_\_\_\_\_ |
+| Simulación | \_\_\_\_\_ |
+| Conclusiones | \_\_\_\_\_ |

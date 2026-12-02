@@ -1,7 +1,7 @@
 ---
 title: "Inicio"
 format: html
-authors: "Constanza Sepúlveda Loera, Luisa Paulina, Ximena Vazquez Fátima Rosales Zamudio "
+authors: "Constanza Sepúlveda Loera, Luisa Paulina Benitez Rodríguez, Ximena Yelitze Vázquez Popoca, Fátima Rosales Zamudio "
 editor: visual
 jupyter: python3
 ---

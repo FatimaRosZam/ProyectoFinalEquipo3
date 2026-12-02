@@ -1,5 +1,5 @@
 ---
-title: "Visualización de la cónica $x^2 - 2xy + y^2 - 8x - 8y = 0$"
+title: "Visualización de la cónica"
 lang: es
 format:
   html:
@@ -7,8 +7,6 @@ format:
     embed-resources: true
 jupyter: python3
 ---
-
-# Visualización de la cónica
 
 ## Parte 4. Gráfica de la cónica y sus elementos
 
@@ -105,18 +103,22 @@ import numpy as np
 import matplotlib.pyplot as plt
 from IPython.display import Markdown, display
 
+# Definimos el valor que tendrá theta: pi/4 (45 grados)
 theta = np.pi / 4
 R = np.array([[np.cos(theta), -np.sin(theta)],
               [np.sin(theta),  np.cos(theta)]])   # matriz de rotación de 45°
 
 # Lado izquierdo de la ecuación de la parábola: F(x, y) = 0 sobre la curva.
-# Se evalúa en los puntos girados para medir qué tan cerca quedan de la curva.
+# Se evalúa en los puntos rotados para medir qué tan cerca quedan de la curva.
 def F(x, y):
-    return x**2 - 2*x*y + y**2 - 8*x - 8*y
+    return x**2 - 2*x*y + y**2 - 8*x - 8*y   # sin return, la función no entregaría nada
 
+# Se crean 1201 valores de t entre -12 y 12: cada t da un punto de la curva.
 t = np.linspace(-12, 12, 1201)
-U, V = t**2 / (4*np.sqrt(2)), t          # forma canónica v^2 = 4*sqrt(2)*u
-X, Y = R @ np.vstack([U, V])             # girar theta
+# Forma canónica v**2 = 4*sqrt(2)*u: primero U (fórmula de u) y luego V (que es t).
+U, V = t**2 / (4*np.sqrt(2)), t
+# Se giran todos los puntos (U, V) con la matriz de rotación.
+X, Y = R @ np.vstack([U, V])
 ```
 
 ### Rotación de ejes con matriz
@@ -133,12 +135,13 @@ Cada fila de la matriz por $(u, v)$ da una de las ecuaciones de clase. Con $\the
 ```{python}
 #| label: simbolico
 import sympy as sp
+# Símbolos reales (no complejos): th para theta, u y v
 th, u, v = sp.symbols('theta u v', real=True)
 Rs = sp.Matrix([[sp.cos(th), -sp.sin(th)],
-                [sp.sin(th),  sp.cos(th)]])
-xy = Rs * sp.Matrix([u, v])
+                [sp.sin(th),  sp.cos(th)]])   # Rs: la misma matriz, pero con th sin valor numérico
+xy = Rs * sp.Matrix([u, v])                   # el resultado no es un número: es una fórmula
 display(xy)
-display(sp.simplify(xy.subs(th, sp.pi/4)))
+display(sp.simplify(xy.subs(th, sp.pi/4)))    # fórmulas de clase para pasar de la forma canónica a la ecuación original
 ```
 
 ### Curva original con ejes girados
@@ -149,10 +152,10 @@ display(sp.simplify(xy.subs(th, sp.pi/4)))
 fig, ax = plt.subplots(figsize=(5, 5))
 ax.plot(X, Y, label="parábola")
 ax.axline((0, 0), slope=1, color="gray", ls="--", label="eje $y = x$")
-ax.axline((-2, 0), slope=-1, color="red", ls=":", label="directriz $x + y = -2$")
-ax.plot(1, 1, "ko", label="foco $(1, 1)$")
-ax.set_xlim(-6, 30); ax.set_ylim(-6, 30)
-ax.set_aspect("equal"); ax.grid(alpha=.3); ax.legend(fontsize=8)
+ax.axline((-2, 0), slope=-1, color="pink", ls=":", label="directriz $x + y = -2$")
+ax.plot(1, 1, "o", color="orange", markersize=8, markeredgecolor="black", label="foco $(1, 1)$")
+ax.set_xlim(-6, 30); ax.set_ylim(-6, 30)      # con t entre -12 y 12 la curva llega a unos 26.5
+ax.set_aspect("equal"); ax.grid(alpha=.3); ax.legend(fontsize=12)
 ax.set_xlabel("$x$"); ax.set_ylabel("$y$")
 plt.show()
 ```
@@ -161,23 +164,56 @@ En @fig-curva se ve que la parábola abre hacia la dirección $(1, 1)$, simétri
 
 ### Comprobación de la rotación
 
+Giramos la parábola canónica $u = t^2/(4\sqrt{2}),\ v = t$ con la matriz de rotación $R(\theta)$ y la comparamos con la ecuación original. Como $A = C = 1$, la estrategia de la Parte 3 es tomar directamente $\theta = 45^\circ$ (la fórmula $\cot 2\theta = (A - C)/B$ da $0$, o sea $2\theta = 90^\circ$).
+
 ```{python}
-#| label: fig-error
-#| fig-cap: "Error $|F(x, y)|$ de los puntos de la forma canónica girada $45^\\circ$, en función del parámetro $t$."
-err = np.abs(F(X, Y))
+#| label: fig-rotacion
+#| fig-cap: "Izquierda: la parábola canónica girada $45^\\circ$ con NumPy (rojo punteado) coincide con la ecuación original (azul). Derecha: error $|F(x, y)|$ en los puntos girados, en función de $t$."
+# Malla para dibujar la curva original (donde F = 0)
+xs = np.linspace(-6, 30, 900)
+Xg, Yg = np.meshgrid(xs, xs)
+Zg = F(Xg, Yg)
+
+err = np.abs(F(X, Y))            # X, Y = R @ [U, V] (celda setup)
 emax = err.max()
-fig, ax = plt.subplots(figsize=(6, 3))
-ax.semilogy(t, err + 1e-18)
-ax.set_xlabel("$t$"); ax.set_ylabel("$|F(x, y)|$"); ax.grid(alpha=.3)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 5))
+
+# Panel izquierdo: superposición
+ax1.axhline(0, color="black", lw=1); ax1.axvline(0, color="black", lw=1)
+ax1.contour(Xg, Yg, Zg, levels=[0], colors="tab:blue", linewidths=6, alpha=0.3)
+ax1.plot(X, Y, "r--", label="Canónica girada")
+ax1.set_xlim(-6, 30); ax1.set_ylim(-6, 30)
+ax1.set_aspect("equal"); ax1.grid(alpha=.3)
+ax1.legend(loc="lower right", fontsize=8)
+ax1.set_title("Curva original y canónica girada", fontsize=10)
+
+# Panel derecho: error punto por punto
+ax2.semilogy(t, err + 1e-18)
+ax2.axhline(emax, color="red", ls="--", lw=1, label=f"máximo = {emax:.1e}")
+ax2.set_xlabel("$t$"); ax2.set_ylabel("$|F(x, y)|$")
+ax2.grid(alpha=.3); ax2.legend(fontsize=8)
+ax2.set_title("Error en los puntos girados", fontsize=10)
+
+plt.tight_layout()
 plt.show()
 ```
 
 ```{python}
-#| echo: false
-Markdown(f"**Error máximo:** $|F|_{{\\max}} = {emax:.2e}$.")
+#| label: error-rotacion
+escala = np.max(X**2 + Y**2)                # tamaño de los términos de F
+print("Error máximo |F|:", emax)
+print("Error relativo:  ", emax / escala)
+
+# Control: con un ángulo equivocado (30°) el error NO es pequeño
+th_mal = np.pi / 6
+R_mal = np.array([[np.cos(th_mal), -np.sin(th_mal)],
+                  [np.sin(th_mal),  np.cos(th_mal)]])
+Xm, Ym = R_mal @ np.vstack([U, V])
+print("Error máximo con 30°:", np.abs(F(Xm, Ym)).max())
 ```
 
-**Interpretación.** @fig-error muestra que el error se mantiene en el orden de $10^{-12}$ o menos, mientras que $x$ y $y$ llegan a decenas. Es error de redondeo de doble precisión, no de modelo: los puntos girados caen sobre la curva original, lo que confirma que $\theta = 45^\circ$ es la elección correcta para el caso $A = C$.
+**Interpretación.** En el panel izquierdo de @fig-rotacion la línea roja punteada queda encima de la curva original en todo el tramo graficado (la azul se extiende más allá porque la roja solo cubre $t \in [-12, 12]$). En el panel derecho, el error se mantiene entre $10^{-18}$ y $10^{-13}$ y su máximo es $\approx 2.6 \times 10^{-13}$ (relativo, $\approx 3 \times 10^{-16}$): redondeo de doble precisión, que crece con $|t|$ porque $x$ y $y$ crecen. Con un ángulo equivocado de $30^\circ$ el error sube a cientos. Por tanto, la forma canónica $v^2 = 4\sqrt{2}\,u$ y el ángulo $\theta = 45^\circ$ son correctos, lo que confirma la estrategia de la Parte 3 para el caso $A = C$: no hace falta resolver $\cot 2\theta$, basta tomar $\theta = 45^\circ$.
 
 ## Parte 6. Comprobación como lugar geométrico
 

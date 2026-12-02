@@ -7,3 +7,6 @@ __pycache__/
 /analisis_files/
 /index_files/
 
+
+/.quarto/
+**/*.quarto_ipynb

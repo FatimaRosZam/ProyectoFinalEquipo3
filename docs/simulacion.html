@@ -228,7 +228,7 @@ window.Quarto = {
 
 <section id="parámetros" class="level2">
 <h2 class="anchored" data-anchor-id="parámetros">Parámetros</h2>
-<div id="f8534f5f" class="cell" data-execution_count="1">
+<div id="044944a1" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -246,7 +246,7 @@ window.Quarto = {
 <p>Un punto <span class="math inline">\((x,y)\)</span> está dentro de la región si <span class="math inline">\((x-y)^2 \le 8(x+y)\)</span> y <span class="math inline">\(x+y \le 2\)</span>. El área es la fracción de puntos dentro multiplicada por el área de la caja:</p>
 <p><span class="math display">\[\text{Área} \approx 8 \cdot \frac{\text{puntos dentro}}{\text{puntos totales}}\]</span></p>
 <p>Con <span class="math inline">\(200000\)</span> puntos, el área estimada es <span class="math inline">\(5.3104\)</span>, mientras que el área exacta es <span class="math inline">\(\frac{16}{3} \approx 5.3333\)</span>.</p>
-<div id="11f65c22" class="cell" data-execution_count="2">
+<div id="e3924849" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> rng.uniform(<span class="dv">0</span>, P, N_PUNTOS)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">2</span><span class="op">*</span>P, <span class="dv">2</span><span class="op">*</span>P, N_PUNTOS)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>dentro <span class="op">=</span> u <span class="op">&gt;=</span> v<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>P)</span>

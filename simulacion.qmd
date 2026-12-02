@@ -1,6 +1,5 @@
 ---
 title: "Cónica Equipo 3 - Parábola"
-author: "equipo 3"
 format: html
 jupyter: python3
 ---

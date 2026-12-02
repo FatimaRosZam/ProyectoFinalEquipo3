@@ -21,10 +21,10 @@ $$v^2 = 4\sqrt{2}\,u$$
 
 | Integrante | Contribución |
 |---|---|
-| Paulina Benitez | Visualización 2D y 3D ([visualizacion.qmd](visualizacion.qmd), [visualizacion.html](visualizacion.html)) |
-| Constanza Sepulveda | Transformaciones y lugar geométrico ([prte 5.qmd](prte 5.qmd)) |
-| Fatima Rosales | Sitio web, funciones y análisis ([funciones.py](funciones.py), [analisis.qmd](analisis.qmd), [index.qmd](index.qmd)) |
-| Ximena Vázquez | Simulación con Monte Carlo y conclusiones ([simulacion.qmd](simulacion.qmd)) |
+| Paulina Benitez | Visualización 2D y 3D |
+| Constanza Sepulveda | Transformaciones y lugar geométrico |
+| Fatima Rosales | Sitio web, funciones y análisis |
+| Ximena Vázquez | Simulación con Monte Carlo y conclusiones |
 
 
 ## Referencias

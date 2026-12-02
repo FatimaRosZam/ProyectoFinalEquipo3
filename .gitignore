@@ -3,3 +3,6 @@ __pycache__/
 .quarto/
 *.quarto_ipynb*
 *_files/
+
+/.quarto/
+**/*.quarto_ipynb

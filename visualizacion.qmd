@@ -91,7 +91,7 @@ plt.show()
 
 En @fig-elementos se ven el vértice, el foco, la directriz y el lado recto. El eje $u$ coincide con la recta $y = x$, que es el eje de simetría de la parábola.
 
-## Parte 5. Visualización de la cónica $x^2 - 2xy + y^2 - 8x - 8y = 0$
+## Parte 5. Visualización de la cónica 
 
 ### Datos de la cónica
 

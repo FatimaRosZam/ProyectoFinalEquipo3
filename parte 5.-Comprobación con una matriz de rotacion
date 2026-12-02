@@ -1,9 +1,0 @@
-#Comprobación con una matriz de rotación
-
-import sympy as sp
-th, u, v = sp.symbols('theta u v', real=True)
-R = sp.Matrix([[sp.cos(th), -sp.sin(th)],
-               [sp.sin(th),  sp.cos(th)]])
-xy = R * sp.Matrix([u, v])
-print(xy)                                   # [u*cos(th) - v*sin(th), u*sin(th) + v*cos(th)]
-print(sp.simplify(xy.subs(th, sp.pi/4)))    # [sqrt(2)(u-v)/2, sqrt(2)(u+v)/2]

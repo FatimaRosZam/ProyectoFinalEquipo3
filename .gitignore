@@ -1,12 +1,5 @@
 .Rhistory
 __pycache__/
-*.quarto_ipynb
-*.quarto_ipynb_*
-/analisis.html
-/index.html
-/analisis_files/
-/index_files/
-
-
-/.quarto/
-**/*.quarto_ipynb
+.quarto/
+*.quarto_ipynb*
+*_files/

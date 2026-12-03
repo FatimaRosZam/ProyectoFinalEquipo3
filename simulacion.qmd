@@ -93,6 +93,7 @@ for n in tamanos:
 fig, ax = plt.subplots(figsize=(7, 4))
 ax.loglog(tamanos, errores, "o-", label="Error de la estimación")
 ax.loglog(tamanos, 10/np.sqrt(tamanos), "r--", label=r"Referencia $1/\sqrt{n}$")
+ax.set_title("Convergencia del error de estimación")
 ax.set_xlabel(r"Número de puntos $n$")
 ax.set_ylabel("Error absoluto")
 ax.legend()

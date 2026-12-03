@@ -22,8 +22,6 @@ rng = np.random.default_rng(SEMILLA)
 
 ## Estimación
 
-\subsection*{Estimación}
-
 Un punto $(x,y)$ está dentro de la región si $(x-y)^2 \le 8(x+y)$ y $x+y \le 2$. El área es la fracción de puntos dentro multiplicada por el área de la caja:
 
 $$\text{Área} \approx 8 \cdot \frac{\text{puntos dentro}}{\text{puntos totales}}$$

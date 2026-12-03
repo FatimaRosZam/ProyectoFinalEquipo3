@@ -49,7 +49,7 @@ print(f"Con {N_PUNTOS} puntos, el área estimada es {area_estimada:.4f}, "
 ```{python}
 
 #| label: fig-montecarlo
-#| fig-cap: "Los primeros 5000 puntos: en azul los que caen dentro de la región."
+#| fig-cap: "Los primeros 5000 puntos: en rosa los que caen dentro de la región."
 
 # Regresamos a x,y con rotación de 45°
 c, s = np.cos(np.pi/4), np.sin(np.pi/4)

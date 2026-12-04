@@ -1,15 +1,13 @@
 ---
-title: "Visualización de la cónica $x^2 - 2xy + y^2 - 8x - 8y = 0$"
+title: "Visualización de la cónica"
 lang: es
 format:
   html:
     code-fold: true
-    number-sections: true
-    embed-resources: true
 jupyter: python3
 ---
 
-## Parte 4. Gráfica de la cónica y sus elementos {#sec-grafica}
+## Parte 4. Gráfica de la cónica y sus elementos
 
 En esta sección se representa la cónica original junto con sus ejes rotados y sus elementos geométricos principales.
 
@@ -45,7 +43,7 @@ plt.axis("equal")
 plt.show()
 ```
 
-En @fig-conica (@sec-grafica) se observa que la curva es abierta y tiene un solo eje de simetría, como corresponde a una parábola.
+En @fig-conica se observa que la curva es abierta y tiene un solo eje de simetría, como corresponde a una parábola.
 
 ```{python}
 #| label: fig-elementos
@@ -56,7 +54,7 @@ plt.figure(figsize=(10, 8))
 plt.contour(X, Y, F, levels=[0], colors="purple")
 
 # Ejes rotados 45° (u a lo largo de y = x, v a lo largo de y = -x)
-plt.plot(x, x, label="Eje u (eje de simetría)", linestyle="--")
+plt.plot(x, x, label="Eje u", linestyle="--")
 plt.plot(x, -x, label="Eje v", linestyle="--")
 
 # Directriz
@@ -92,9 +90,9 @@ plt.show()
 
 En @fig-elementos se ven el vértice, el foco, la directriz y el lado recto. El eje $u$ coincide con la recta $y = x$, que es el eje de simetría de la parábola.
 
-## Parte 5. Visualización de la cónica $x^2 - 2xy + y^2 - 8x - 8y = 0$ {#sec-visualizacion}
+## Parte 5. Visualización de la cónica 
 
-### Datos de la cónica {#sec-datos}
+### Datos de la cónica
 
 En la ecuación se sabe que $A = C = 1$ y $B = -2$, con discriminante $B^2 - 4AC = 0$, por lo que es una **parábola**. Como $A = C$, el ángulo de rotación es $\theta = 45^\circ$ y la forma canónica en $(u, v)$ es $v^2 = 4\sqrt{2}\,u$.
 
@@ -122,33 +120,16 @@ U, V = t**2 / (4*np.sqrt(2)), t
 X, Y = R @ np.vstack([U, V])
 ```
 
-La @tbl-elementos resume los elementos de la parábola que se usan en el resto de la página.
-
-| Elemento | Valor |
-|:---------|:------|
-| Ángulo de rotación | $\theta = 45^\circ$ |
-| Forma canónica | $v^2 = 4\sqrt{2}\,u$ |
-| Parámetro | $p = \sqrt{2}$ |
-| Vértice | $(0, 0)$ |
-| Foco | $(1, 1)$ |
-| Directriz | $x + y = -2$ |
-| Eje de simetría | $y = x$ |
-
-: Elementos de la parábola $x^2 - 2xy + y^2 - 8x - 8y = 0$. {#tbl-elementos}
-
-### Rotación de ejes con matriz {#sec-rotacion}
-
-Las ecuaciones de clase, $x = x'\cos\theta - y'\sin\theta$ y $y = x'\sin\theta + y'\cos\theta$, son lo mismo que multiplicar la matriz de rotación por el vector $(x', y')$: cada fila de la matriz se multiplica componente a componente con el vector y se suma, y eso da exactamente una de las dos ecuaciones. En el proyecto $x' = u$ y $y' = v$.
+### Rotación de ejes con matriz
 
 $$
 \begin{pmatrix}x\\y\end{pmatrix}=
 \begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}
 \begin{pmatrix}u\\v\end{pmatrix}
-=\begin{pmatrix}(\cos\theta)\,u + (-\sin\theta)\,v\\ (\sin\theta)\,u + (\cos\theta)\,v\end{pmatrix}
 =\begin{pmatrix}u\cos\theta - v\sin\theta\\ u\sin\theta + v\cos\theta\end{pmatrix}
-$$ {#eq-rotacion}
+$$
 
-En @eq-rotacion, con $\theta = 45^\circ$: $x = \frac{u-v}{\sqrt2}$, $y = \frac{u+v}{\sqrt2}$.
+Cada fila de la matriz por $(u, v)$ da una de las ecuaciones de clase. Con $\theta = 45^\circ$: $x = \frac{u-v}{\sqrt2}$, $y = \frac{u+v}{\sqrt2}$.
 
 ```{python}
 #| label: simbolico
@@ -157,21 +138,12 @@ import sympy as sp
 th, u, v = sp.symbols('theta u v', real=True)
 Rs = sp.Matrix([[sp.cos(th), -sp.sin(th)],
                 [sp.sin(th),  sp.cos(th)]])   # Rs: la misma matriz, pero con th sin valor numérico
-
-# Paso 1: cada fila de la matriz por (u, v) da una ecuación
-x_expr = Rs[0, 0]*u + Rs[0, 1]*v              # primera fila
-y_expr = Rs[1, 0]*u + Rs[1, 1]*v              # segunda fila
-display(sp.Eq(sp.Symbol("x"), x_expr), sp.Eq(sp.Symbol("y"), y_expr))
-
-# Paso 2: el producto matricial completo da lo mismo
 xy = Rs * sp.Matrix([u, v])                   # el resultado no es un número: es una fórmula
 display(xy)
-
-# Paso 3: con theta = pi/4 se obtienen las fórmulas de clase para pasar de la forma canónica a la ecuación original
-display(sp.simplify(xy.subs(th, sp.pi/4)))
+display(sp.simplify(xy.subs(th, sp.pi/4)))    # fórmulas de clase para pasar de la forma canónica a la ecuación original
 ```
 
-### Curva original con ejes girados {#sec-curva}
+### Curva original con ejes girados
 
 ```{python}
 #| label: fig-curva
@@ -184,13 +156,12 @@ ax.plot(1, 1, "o", color="orange", markersize=8, markeredgecolor="black", label=
 ax.set_xlim(-6, 30); ax.set_ylim(-6, 30)      # con t entre -12 y 12 la curva llega a unos 26.5
 ax.set_aspect("equal"); ax.grid(alpha=.3); ax.legend(fontsize=12)
 ax.set_xlabel("$x$"); ax.set_ylabel("$y$")
-ax.set_title("Parábola, eje de simetría, foco y directriz")
 plt.show()
 ```
 
 En @fig-curva se ve que la parábola abre hacia la dirección $(1, 1)$, simétrica respecto de la recta $y = x$.
 
-### Comprobación de la rotación {#sec-comprobacion}
+### Comprobación de la rotación
 
 Giramos la parábola canónica $u = t^2/(4\sqrt{2}),\ v = t$ con la matriz de rotación $R(\theta)$ y la comparamos con la ecuación original. Como $A = C = 1$, la estrategia de la Parte 3 es tomar directamente $\theta = 45^\circ$ (la fórmula $\cot 2\theta = (A - C)/B$ da $0$, o sea $2\theta = 90^\circ$).
 
@@ -215,7 +186,6 @@ ax1.set_xlim(-6, 30); ax1.set_ylim(-6, 30)
 ax1.set_aspect("equal"); ax1.grid(alpha=.3)
 ax1.legend(loc="lower right", fontsize=8)
 ax1.set_title("Curva original y canónica girada", fontsize=10)
-ax1.set_xlabel("$x$"); ax1.set_ylabel("$y$")
 
 # Panel derecho: error punto por punto
 ax2.semilogy(t, err + 1e-18)
@@ -244,7 +214,7 @@ print("Error máximo con 30°:", np.abs(F(Xm, Ym)).max())
 
 **Interpretación.** En el panel izquierdo de @fig-rotacion la línea roja punteada queda encima de la curva original en todo el tramo graficado (la azul se extiende más allá porque la roja solo cubre $t \in [-12, 12]$). En el panel derecho, el error se mantiene entre $10^{-18}$ y $10^{-13}$ y su máximo es $\approx 2.6 \times 10^{-13}$ (relativo, $\approx 3 \times 10^{-16}$): redondeo de doble precisión, que crece con $|t|$ porque $x$ y $y$ crecen. Con un ángulo equivocado de $30^\circ$ el error sube a cientos. Por tanto, la forma canónica $v^2 = 4\sqrt{2}\,u$ y el ángulo $\theta = 45^\circ$ son correctos, lo que confirma la estrategia de la Parte 3 para el caso $A = C$: no hace falta resolver $\cot 2\theta$, basta tomar $\theta = 45^\circ$.
 
-## Parte 6. Comprobación como lugar geométrico {#sec-lugar}
+## Parte 6. Comprobación como lugar geométrico
 
 Una parábola es el conjunto de puntos $P$ que cumplen $d(P, F) = d(P, \text{directriz})$. Aquí el foco es $F = (1, 1)$ y la directriz es $x + y + 2 = 0$.
 
@@ -288,13 +258,11 @@ fig, ax = plt.subplots(figsize=(6, 6))
 ax.plot(X, Y, label="parábola")
 ax.axline((-2, 0), slope=-1, color="tab:green", lw=2, label="directriz $x + y = -2$")
 ax.scatter(*foco, color="tab:red", zorder=3, label="foco $(1, 1)$")
-ax.plot([Px, foco[0]], [Py, foco[1]], "r--", label="$d(P, F)$")
-ax.plot([Px, pie[0]], [Py, pie[1]], "g--", label=r"$d(P, \mathrm{directriz})$")
-ax.scatter([Px], [Py], color="black", zorder=3, label="$P$")
+ax.plot([Px, foco[0]], [Py, foco[1]], "r--")
+ax.plot([Px, pie[0]], [Py, pie[1]], "g--")
+ax.scatter([Px], [Py], color="black", zorder=3)
 ax.set_xlim(-6, 24); ax.set_ylim(-6, 24)
 ax.set_aspect("equal"); ax.grid(alpha=.3); ax.legend(fontsize=8, loc="upper left")
-ax.set_xlabel("$x$"); ax.set_ylabel("$y$")
-ax.set_title("Parábola como lugar geométrico")
 plt.show()
 ```
 
@@ -303,15 +271,15 @@ plt.show()
 Markdown(f"**Diferencia máxima:** $|d_F - d_D|_{{\\max}} = {dif.max():.2e}$ en {len(t)} puntos de la curva.")
 ```
 
-**Interpretación.** SymPy muestra que la condición $d(P, F)^2 = d(P, \text{directriz})^2$ produce exactamente la ecuación original. En @fig-lugar las dos distancias coinciden en el punto $P$, y numéricamente la diferencia es del orden de $10^{-14}$ en todos los puntos de la curva (redondeo de doble precisión). Por tanto, los puntos de la @sec-visualizacion cumplen la definición de parábola como lugar geométrico, con foco $(1, 1)$ y directriz $x + y = -2$, lo que es consistente con el discriminante $B^2 - 4AC = 0$.
+**Interpretación.** SymPy muestra que la condición $d(P, F)^2 = d(P, \text{directriz})^2$ produce exactamente la ecuación original. En @fig-lugar las dos distancias coinciden en el punto $P$, y numéricamente la diferencia es del orden de $10^{-14}$ en todos los puntos de la curva (redondeo de doble precisión). Por tanto, los puntos de la Parte 5 cumplen la definición de parábola como lugar geométrico, con foco $(1, 1)$ y directriz $x + y = -2$, lo que es consistente con el discriminante $B^2 - 4AC = 0$.
 
-## Parte 8. Visualización 3D interactiva {#sec-3d}
+## Parte 8. Visualización 3D interactiva
 
 La parábola es la **curva de nivel 0** de la superficie
 
-$$z = F(x, y) = x^2 - 2xy + y^2 - 8x - 8y,$$ {#eq-superficie}
+$$z = F(x, y) = x^2 - 2xy + y^2 - 8x - 8y,$$
 
-es decir, la intersección de la superficie de @eq-superficie con el plano $z = 0$, como se observa
+es decir, la intersección de esta superficie con el plano $z = 0$, como se observa
 en la @fig-parabola3d.
 
 ```{python}
